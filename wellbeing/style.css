@@ -1,0 +1,127 @@
+/* Well Being. Dusk palette: the UI stays dark and low-blue so it is
+   comfortable at night; the only bright colour is the light you chose. */
+
+@define-color dusk #1b2030;
+@define-color panel #232a3b;
+@define-color raised #2b3347;
+@define-color rule #343d52;
+@define-color paper #e7e2d9;
+@define-color muted #98a1b4;
+@define-color rest #8cc5b0;
+
+window.wb, .wb-overlay {
+  background-color: @dusk;
+  color: @paper;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 10.5pt;
+}
+
+/* Header bar */
+.wb headerbar {
+  background-image: none;
+  background-color: @dusk;
+  border: none;
+  border-bottom: 1px solid @rule;
+  box-shadow: none;
+  padding: 2px 8px;
+  min-height: 40px;
+}
+.wb headerbar .title { color: @paper; font-weight: 600; }
+.wb headerbar .subtitle { color: @muted; }
+.wb headerbar button {
+  background-image: none; background-color: transparent; border: none;
+  box-shadow: none; color: @muted;
+}
+.wb headerbar button:hover { color: @paper; background-color: @raised; }
+
+/* Sidebar */
+.wb .sidebar-pane { background-color: @dusk; border-right: 1px solid @rule; }
+.wb stacksidebar, .wb stacksidebar list { background-color: transparent; border: none; }
+.wb stacksidebar row {
+  padding: 9px 18px; margin: 2px 10px; border-radius: 8px;
+  color: @muted; background-color: transparent;
+}
+.wb stacksidebar row:hover { color: @paper; background-color: @panel; }
+.wb stacksidebar row:selected { color: @paper; background-color: @raised; }
+.wb stacksidebar row:selected label { color: @paper; font-weight: 600; }
+.wb .sidebar-foot { color: @muted; font-size: 9pt; padding: 14px 20px; }
+
+/* Page structure */
+.wb .page { padding: 28px 32px 32px 32px; }
+.wb .page-title { font-family: "C059", serif; font-size: 22pt; color: @paper; }
+.wb .page-lede { color: @muted; margin-bottom: 18px; }
+.wb .group-title { color: @muted; font-weight: 600; font-size: 9.5pt; margin: 18px 0 6px 2px; }
+
+.wb .group {
+  background-color: @panel;
+  border: 1px solid @rule;
+  border-radius: 10px;
+}
+.wb .row { padding: 12px 16px; border-bottom: 1px solid @rule; }
+.wb .row:last-child { border-bottom: none; }
+.wb .row-title { color: @paper; }
+.wb .row-sub { color: @muted; font-size: 9pt; }
+.wb .row.inactive .row-title { color: @muted; }
+
+/* The Kelvin readout: the one loud thing in the window */
+.wb .readout { font-family: "C059", serif; font-size: 54pt; }
+.wb .readout-unit { font-family: "C059", serif; font-size: 22pt; color: @muted; }
+.wb .readout-line { color: @paper; font-size: 11pt; }
+.wb .readout-meta { color: @muted; font-size: 9.5pt; }
+
+/* Today */
+.wb .big-figure { font-family: "C059", serif; font-size: 40pt; color: @paper; }
+.wb .figure { font-family: "C059", serif; font-size: 22pt; color: @paper; }
+.wb .figure-label { color: @muted; font-size: 9pt; }
+
+/* Controls */
+.wb switch {
+  background-image: none; background-color: @rule; border: none;
+  border-radius: 14px; min-width: 44px; min-height: 22px;
+}
+.wb switch slider {
+  background-image: none; background-color: @paper; border: none;
+  border-radius: 11px; min-width: 20px; min-height: 20px; box-shadow: none; margin: 1px;
+}
+.wb switch:checked slider { background-color: @dusk; }
+
+.wb scale trough { background-color: @rule; border: none; min-height: 4px; border-radius: 2px; }
+.wb scale slider {
+  background-image: none; background-color: @paper; border: none;
+  min-width: 16px; min-height: 16px; border-radius: 8px; box-shadow: none;
+}
+.wb scale value { color: @muted; }
+
+.wb spinbutton, .wb combobox button, .wb entry {
+  background-image: none; background-color: @raised; color: @paper;
+  border: 1px solid @rule; border-radius: 7px; box-shadow: none;
+}
+.wb spinbutton entry { background: transparent; border: none; color: @paper; min-width: 30px; }
+.wb spinbutton button {
+  background-image: none; background-color: transparent; border: none;
+  color: @muted; box-shadow: none;
+}
+.wb spinbutton button:hover { color: @paper; }
+.wb combobox button { padding: 4px 10px; }
+.wb combobox button.combo arrow, .wb combobox arrow {
+  color: @muted; background-image: none; background-color: transparent; -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+.wb combobox button label { color: @paper; }
+.wb menu, .wb .menu, .wb menuitem { background-color: @raised; color: @paper; }
+
+.wb button.plain, .wb-overlay button {
+  background-image: none; background-color: @raised; color: @paper;
+  border: 1px solid @rule; border-radius: 8px; padding: 7px 16px; box-shadow: none;
+  font-weight: 600;
+}
+.wb button.plain:hover, .wb-overlay button:hover { background-color: @rule; }
+.wb-overlay button.quiet { background-color: transparent; border-color: transparent; color: @muted; }
+.wb-overlay button.quiet:hover { color: @paper; background-color: @panel; }
+
+*:focus { outline-color: @muted; }
+
+/* Break overlay */
+.wb-overlay .ov-title { font-family: "C059", serif; font-size: 30pt; color: @paper; }
+.wb-overlay .ov-body { color: @paper; font-size: 13pt; }
+.wb-overlay .ov-count { font-family: "C059", serif; font-size: 88pt; color: @rest; }
+.wb-overlay .ov-foot { color: @muted; font-size: 10pt; }
